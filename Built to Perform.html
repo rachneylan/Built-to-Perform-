@@ -1,0 +1,1755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Built to Perform — The Female Surgeon's Performance Stack™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+  :root {
+    --navy: #0d1f2d;
+    --navy-2: #15293a;
+    --navy-3: #1f384d;
+    --cream: #f4ecd8;
+    --cream-2: #ebe0c6;
+    --paper: #faf5e6;
+    --ink: #0a1720;
+    --brass: #c9a961;
+    --brass-2: #b08f43;
+    --rule: rgba(244,236,216,0.22);
+    --rule-dark: rgba(13,31,45,0.18);
+
+    --display: "Oswald", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+
+  html, body { margin: 0; padding: 0; background: #000; }
+  body { font-family: var(--sans); color: var(--ink); }
+
+  /* ============================================================
+     Every slide. Authored at 1920x1080. Slides are direct children
+     of <deck-stage> which absolute-positions them — do NOT set
+     position/inset on .slide.
+  */
+  .slide {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  .slide.navy { background: var(--navy); color: var(--cream); }
+  .slide.paper { background: var(--paper); color: var(--ink); }
+
+  /* ============================================================
+     TYPE_SCALE (px)    SPACING (px)
+     title:     72-128  paddingTop:    100
+     subtitle:  44       paddingBottom: 90
+     body:      34       paddingX:      110
+     small:     28       titleGap:      56
+     micro:     20       itemGap:       28
+  */
+
+  /* ---------- frame ---------- */
+  .frame {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 110px 90px 110px;
+    position: relative;
+    z-index: 1;
+  }
+  .slide.has-photo .topbar { position: relative; z-index: 1; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(13,31,45,0.55);
+    padding: 32px 60px 0 60px;
+  }
+  .slide.navy .topbar { color: rgba(244,236,216,0.55); }
+  .topbar .mark { display: flex; align-items: center; gap: 14px; }
+  .topbar .mark .dot {
+    width: 9px; height: 9px; background: var(--brass);
+    border-radius: 50%;
+  }
+  .topbar .num { font-variant-numeric: tabular-nums; }
+
+  .bottombar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(13,31,45,0.45);
+    padding: 0 60px 28px 60px;
+    flex-shrink: 0;
+  }
+  .slide.navy .bottombar { color: rgba(244,236,216,0.45); }
+
+  /* ---------- section label ---------- */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--brass);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .eyebrow .bar { display: inline-block; width: 48px; height: 1px; background: var(--brass); }
+
+  /* ---------- titles ---------- */
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+
+  .slide-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 128px;
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .slide-title .serif {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+  .slide-title.md { font-size: 104px; }
+  .slide-title.sm { font-size: 88px; }
+
+  .section-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 88px;
+    line-height: 0.96;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+  }
+
+  .deck {
+    font-family: var(--sans);
+    font-size: 34px;
+    line-height: 1.4;
+    font-weight: 300;
+    color: rgba(13,31,45,0.82);
+    max-width: 1320px;
+  }
+  .slide.navy .deck { color: rgba(244,236,216,0.78); }
+
+  .kicker {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 44px;
+    line-height: 1.2;
+    color: rgba(13,31,45,0.62);
+  }
+  .slide.navy .kicker { color: rgba(244,236,216,0.62); }
+
+  .rule { height: 1px; background: var(--rule-dark); width: 100%; }
+  .slide.navy .rule { background: var(--rule); }
+
+  /* ============================================================
+     Slide 01 — Title
+  */
+  .title-slide {
+    background: var(--navy);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  /* atmospheric hero image on title + closing + thank-you.
+     Full-bleed, heavily darkened + desaturated so it reads as
+     cinematic texture behind the type, not stock photography. */
+  .title-slide::after,
+  .slide.has-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, var(--navy) 0%, rgba(13,31,45,0.82) 28%, rgba(13,31,45,0.55) 55%, rgba(13,31,45,0.35) 100%),
+      var(--photo);
+    background-size: cover, cover;
+    background-position: center, var(--photo-pos, center);
+    filter: saturate(0.4);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .title-slide::before {
+    /* subtle editorial grid */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(244,236,216,0.04) 1px, transparent 1px);
+    background-size: 240px 100%;
+    pointer-events: none;
+  }
+  .title-slide .frame { padding: 100px 110px 90px 110px; justify-content: space-between; z-index: 1; }
+  .title-slide .wordmark {
+    display: flex; align-items: baseline; gap: 18px;
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(244,236,216,0.72);
+  }
+  .title-slide .wordmark .brass { color: var(--brass); }
+  .title-slide .stack-mark {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .hero .big {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 220px;
+    line-height: 0.94;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: var(--cream);
+    padding-bottom: 12px;
+  }
+  .hero .big .line2 { color: var(--brass); }
+  .hero .big .serif-it {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+  }
+  .hero .sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 56px;
+    line-height: 1.18;
+    color: rgba(244,236,216,0.82);
+    max-width: 1500px;
+  }
+
+  .title-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 60px;
+  }
+  .presenter {
+    font-family: var(--sans);
+    font-size: 26px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: rgba(244,236,216,0.88);
+  }
+  .presenter .name {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 44px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .presenter .creds {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(244,236,216,0.6);
+    margin-top: 10px;
+    display: block;
+  }
+  .session-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244,236,216,0.55);
+    line-height: 1.8;
+  }
+  .session-meta .brass { color: var(--brass); }
+
+  /* ============================================================
+     Slide 02 — Four root causes (4-column grid)
+  */
+  .fourcol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    flex: 1;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .slide.navy .fourcol { border-top-color: var(--rule); }
+  .fourcol .cell {
+    padding: 36px 30px 0 30px;
+    border-right: 1px solid var(--rule-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+  .slide.navy .fourcol .cell { border-right-color: var(--rule); }
+  .fourcol .cell:last-child { border-right: none; }
+  .cell .idx {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.22em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .cell .cell-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+  }
+  .cell .cell-body {
+    font-family: var(--sans);
+    min-height: calc(24px * 1.4 * 3);
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 300;
+    color: rgba(13,31,45,0.78);
+  }
+  .slide.navy .cell .cell-body { color: rgba(244,236,216,0.78); }
+  .cell .stat {
+    margin-top: auto;
+    padding: 20px 0 0 0;
+    border-top: 1px dashed rgba(13,31,45,0.22);
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .slide.navy .cell .stat {
+    color: var(--brass);
+    border-top-color: rgba(244,236,216,0.22);
+  }
+  .cell .stat-label {
+    font-family: var(--sans);
+    font-size: 24px;
+    line-height: 1.3;
+    min-height: 62px;
+    color: rgba(13,31,45,0.62);
+    padding-bottom: 30px;
+    font-weight: 400;
+  }
+  .slide.navy .cell .stat-label { color: rgba(244,236,216,0.7); }
+
+  /* ============================================================
+     Slide 03 — Representation picture
+  */
+  .rep {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    flex: 1;
+  }
+  .rep-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-self: center;
+  }
+  .rep-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 80px;
+    gap: 24px;
+    align-items: center;
+  }
+  .rep-row .country {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rep-row .bar-track {
+    height: 30px;
+    background: rgba(13,31,45,0.08);
+    position: relative;
+  }
+  .rep-row .bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--navy);
+  }
+  .rep-row .bar-fill.brass { background: var(--brass); }
+  .rep-row .pct {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 34px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .rep-bars .tick-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 80px;
+    gap: 24px;
+    font-family: var(--mono);
+    font-size: 24px;
+    color: rgba(13,31,45,0.5);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  .rep-bars .tick-row .ticks {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .rep-commentary {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    border-left: 1px solid var(--rule-dark);
+    padding-left: 50px;
+  }
+  .rep-commentary .pull {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 44px;
+    line-height: 1.14;
+    color: var(--ink);
+  }
+  .rep-commentary .pull em { color: var(--brass); font-style: italic; }
+  .rep-commentary .para {
+    font-family: var(--sans);
+    font-size: 24px;
+    line-height: 1.45;
+    font-weight: 300;
+    color: rgba(13,31,45,0.78);
+  }
+  .rep-commentary .stat-inline {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 34px;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .rep-commentary .stat-inline .brass { color: var(--brass); }
+
+  /* ============================================================
+     Slide 04 — Physiology is real (split)
+  */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    flex: 1;
+  }
+  .split .pane {
+    padding: 0 60px 0 0;
+    display: flex; flex-direction: column; gap: 34px;
+    justify-content: center;
+  }
+  .split .pane.right {
+    padding: 0 0 0 60px;
+    border-left: 1px solid var(--rule-dark);
+  }
+  .slide.navy .split .pane.right { border-left-color: var(--rule); }
+
+  .phys-list {
+    display: flex; flex-direction: column; gap: 26px;
+  }
+  .phys-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 22px;
+    align-items: baseline;
+  }
+  .phys-item .tag {
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--brass);
+    letter-spacing: 0.18em;
+    padding-top: 6px;
+  }
+  .phys-item .text {
+    font-family: var(--sans);
+    font-size: 28px;
+    line-height: 1.35;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  .slide.navy .phys-item .text { color: var(--cream); }
+  .phys-item .text b {
+    font-weight: 500;
+    color: var(--ink);
+    font-family: var(--display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 28px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .slide.navy .phys-item .text b { color: var(--cream); }
+
+  .pull-big {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 72px;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .slide.navy .pull-big { color: var(--cream); }
+  .pull-big .brass { color: var(--brass); font-style: italic; }
+
+  /* ============================================================
+     Slide 05 — The athlete model (centered statement)
+  */
+  .centered {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 60px;
+  }
+  .centered .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .centered .pillar {
+    padding: 32px 28px;
+    background: rgba(13,31,45,0.04);
+    border-top: 2px solid var(--brass);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 200px;
+  }
+  .slide.navy .centered .pillar {
+    background: rgba(244,236,216,0.04);
+  }
+  .pillar .p-tag {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.2em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .pillar .p-text {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .slide.navy .pillar .p-text { color: var(--cream); }
+
+  /* ============================================================
+     Slide 06 — Redesign, don't resize (table-like rows)
+  */
+  .redesign-rows {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .redesign-row {
+    display: grid;
+    grid-template-columns: 80px 280px 1fr 320px;
+    gap: 40px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .slide.navy .redesign-row { border-top-color: var(--rule); }
+  .redesign-row:last-child { border-bottom: 1px solid var(--rule-dark); }
+  .slide.navy .redesign-row:last-child { border-bottom-color: var(--rule); }
+  .redesign-row .rd-num {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 44px;
+    color: var(--brass);
+    font-variant-numeric: tabular-nums;
+  }
+  .redesign-row .rd-cat {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 38px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .redesign-row .rd-body {
+    font-family: var(--sans);
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 300;
+    color: rgba(13,31,45,0.8);
+  }
+  .slide.navy .redesign-row .rd-body { color: rgba(244,236,216,0.8); }
+  .redesign-row .rd-stat {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-left: 2px solid var(--brass);
+    padding: 4px 0 4px 18px;
+    line-height: 1.4;
+  }
+  .slide.navy .redesign-row .rd-stat { color: var(--cream); }
+
+  /* ============================================================
+     Slide 07 — Evidence (citation list)
+  */
+  .evidence {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .ev-cell {
+    padding: 26px 30px 26px 30px;
+    border-left: 1px solid var(--rule-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .slide.navy .ev-cell { border-left-color: var(--rule); }
+  .ev-cell:nth-child(3n+1) { border-left: none; }
+  .ev-cell:nth-child(n+4) { border-top: 1px solid var(--rule-dark); }
+  .slide.navy .ev-cell:nth-child(n+4) { border-top-color: var(--rule); }
+  .ev-cell .ev-num {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    color: var(--brass);
+  }
+  .ev-cell .ev-au {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .ev-cell .ev-pub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.3;
+    color: rgba(13,31,45,0.65);
+  }
+  .slide.navy .ev-cell .ev-pub { color: rgba(244,236,216,0.7); }
+  .ev-cell .ev-find {
+    font-family: var(--sans);
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--ink);
+    margin-top: auto;
+  }
+  .slide.navy .ev-cell .ev-find { color: var(--cream); }
+  .ev-cell .ev-find .brass { color: var(--brass-2); font-weight: 500; }
+  .slide.navy .ev-cell .ev-find .brass { color: var(--brass); }
+
+  /* ============================================================
+     Slide 08-10 — Performance Stack (themed, single-column + photo)
+  */
+  .stack-split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    gap: 80px;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .stack-split .col-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .stack-split .act-meta {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(244,236,216,0.6);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .stack-split .act-meta .act-num {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 36px;
+    letter-spacing: 0;
+    color: var(--brass);
+    line-height: 1;
+  }
+  .stack-split .act-meta .act-bar { width: 48px; height: 1px; background: rgba(244,236,216,0.4); }
+  .stack-split .act-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 92px;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .stack-split .act-title .serif {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--brass);
+  }
+  .stack-split .act-lede {
+    font-family: var(--sans);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.4;
+    color: rgba(244,236,216,0.72);
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+  .stack-split .act-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
+    margin-top: auto;
+  }
+  .stack-split .act-item {
+    padding: 20px 0 18px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 22px;
+    align-items: baseline;
+  }
+  .stack-split .act-item .ai-num {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.16em;
+    color: var(--brass);
+    font-variant-numeric: tabular-nums;
+    padding-top: 10px;
+  }
+  .stack-split .act-item .ai-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: 0;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .stack-split .act-item .ai-body {
+    font-family: var(--sans);
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: rgba(244,236,216,0.74);
+    grid-column: 2;
+  }
+  .stack-split .col-photo {
+    position: relative;
+    min-width: 0;
+    align-self: stretch;
+    background: rgba(244,236,216,0.04);
+    overflow: hidden;
+  }
+  .stack-split .col-photo .ph {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: var(--ph-pos, center);
+    filter: saturate(0.55) contrast(1.05);
+  }
+  .stack-split .col-photo .ph-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(13,31,45,0) 55%, rgba(13,31,45,0.7) 100%),
+      linear-gradient(90deg, rgba(13,31,45,0.35) 0%, rgba(13,31,45,0) 35%);
+  }
+  .stack-split .col-photo .ph-cap {
+    position: absolute;
+    left: 28px;
+    bottom: 22px;
+    right: 28px;
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brass);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stack-split .col-photo .ph-cap .dot { width: 6px; height: 6px; background: var(--brass); border-radius: 50%; flex: 0 0 auto; }
+  .stack-split .col-photo .ph-cap .t { color: rgba(244,236,216,0.85); letter-spacing: 0.2em; }
+
+  /* ============================================================
+     Slide 09 — Three audiences, three demands
+  */
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    flex: 1;
+  }
+  .three-col .col {
+    padding: 10px 30px 0 30px;
+    border-right: 1px solid var(--rule-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+  .three-col .col:first-child { padding-left: 0; }
+  .three-col .col:last-child { border-right: none; padding-right: 0; }
+  .three-col .col .aud-num {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 68px;
+    color: var(--brass);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .three-col .col .aud-who {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .three-col .col .aud-ask {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .three-col .col .demands {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .three-col .col .demands li {
+    font-family: var(--sans);
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 300;
+    color: rgba(13,31,45,0.82);
+    list-style: none;
+    padding-left: 20px;
+    position: relative;
+  }
+  .three-col .col .demands li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 14px;
+    width: 10px; height: 1px;
+    background: var(--brass);
+  }
+  .three-col .col .aud-stat {
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(13,31,45,0.7);
+    border-top: 2px solid var(--brass);
+    padding-top: 14px;
+    line-height: 1.5;
+  }
+  .three-col .col .aud-stat .brass {
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -0.005em;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ============================================================
+     Slide 10 — Closing
+  */
+  .closing {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .closing .question {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 92px;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    max-width: 1700px;
+  }
+  .closing .question .subh {
+    display: block;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.4;
+    letter-spacing: 0.005em;
+    text-transform: none;
+    color: rgba(244,236,216,0.78);
+    margin-top: 32px;
+    max-width: 1100px;
+  }
+  .closing .question .subh .serif {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--brass);
+  }
+  .closing .question .serif {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--brass);
+  }
+  .closing .proofs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 40px;
+  }
+  .proofs .proof {
+    padding: 0 28px;
+    border-left: 1px solid var(--rule);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .proofs .proof:first-child { border-left: none; padding-left: 0; }
+  .proofs .proof .n {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 84px;
+    line-height: 1;
+    color: var(--brass);
+    letter-spacing: -0.015em;
+  }
+  .proofs .proof .lbl {
+    font-family: var(--sans);
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 300;
+    color: rgba(244,236,216,0.82);
+  }
+
+  /* ============================================================
+     Slide 11 — Thank you
+  */
+  .thanks {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .thanks .thank-head {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 280px;
+    line-height: 0.88;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+  .thanks .thank-head .serif {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brass);
+    letter-spacing: -0.01em;
+  }
+  .thanks .thank-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    border-top: 1px solid var(--rule);
+    padding-top: 40px;
+  }
+  .thanks .thank-foot .cell .lbl {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.22em;
+    color: var(--brass);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .thanks .thank-foot .cell .val {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 36px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .thanks .thank-foot .cell .val.serif {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    font-size: 40px;
+  }
+</style>
+</head>
+
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ================================================================
+       SLIDE 01 — BUILT TO PERFORM (title)
+  ================================================================= -->
+  <section class="slide title-slide" data-label="Built to Perform" style="--photo: url('images/surgeon-mask-tie.jpeg'); --photo-pos: right center;">
+    <div class="frame">
+
+      <div class="wordmark">
+        <span>The Female Surgeon's</span>
+        <span class="stack-mark">Performance Stack™</span>
+      </div>
+
+      <div class="hero">
+        <div class="big">
+          Built to<br/>
+          <span class="line2">Perform<span class="serif-it" style="color:var(--cream)">.</span></span>
+        </div>
+        <div class="sub">
+          Optimising surgical outcomes through human performance science.
+        </div>
+      </div>
+
+      <div class="title-foot">
+        <div class="presenter">
+          <span class="name">Rachel Neylan</span>
+          <span class="creds">OLY · MSc · BApp.Sc · Human Performance Consultant</span>
+        </div>
+        <div class="session-meta">
+          <div><span class="brass">S+N OFA</span> · Keynote 2026</div>
+          <div>rachelneylan.com</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       SLIDE 02 — FOUR ROOT CAUSES
+  ================================================================= -->
+  <section class="slide navy" data-label="Four Root Causes">
+    <div class="topbar">
+      <span class="num">02 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 30px; padding-bottom: 40px;">
+      <div class="eyebrow" style="margin-bottom: 22px;">
+        <span class="bar"></span>The Context
+      </div>
+      <div class="section-title" style="margin-bottom: 16px;">
+        Four root causes.
+      </div>
+      <div class="deck" style="margin-bottom: 36px; max-width: 1500px;">
+        Four compounding systems produce the load that female orthopaedic surgeons absorb.
+      </div>
+
+      <div class="fourcol">
+        <div class="cell">
+          <div class="idx">01 — Load</div>
+          <div class="cell-title">Load</div>
+          <div class="cell-body">Lead vests up to <b>17 lbs</b>. Sustained cervical and lumbar flexion over tables designed for taller bodies.</div>
+          <div class="stat">3.97×</div>
+          <div class="stat-label">Breast cancer risk in female orthopaedic surgeons vs controls.</div>
+        </div>
+
+        <div class="cell">
+          <div class="idx">02 — Instruments</div>
+          <div class="cell-title">Instruments</div>
+          <div class="cell-body">Designed around male grip span and hand size. Women modify technique to compensate.</div>
+          <div class="stat">77%</div>
+          <div class="stat-label">Female surgeons reporting MSK injury from instrument use.</div>
+        </div>
+
+        <div class="cell">
+          <div class="idx">03 — Environment</div>
+          <div class="cell-title">Environment</div>
+          <div class="cell-body">OR tables, monitor heights, and workflows built to a male default.</div>
+          <div class="stat">19.2%</div>
+          <div class="stat-label">Female share of US orthopaedic residents, 2023.</div>
+        </div>
+
+        <div class="cell">
+          <div class="idx">04 — Burnout</div>
+          <div class="cell-title">Burnout</div>
+          <div class="cell-body">Mentorship gaps, longer hours, isolation. Few residencies offer structured wellness programs.</div>
+          <div class="stat">23 / 19 / 11</div>
+          <div class="stat-label">% burnout · anxiety · depression. 373 female surgeons surveyed.</div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 03 — THE REPRESENTATION PICTURE
+  ================================================================= -->
+  <section class="slide" data-label="The Representation Picture">
+    <div class="topbar">
+      <span class="num">03 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 40px;">
+      <div class="eyebrow" style="margin-bottom: 28px;">
+        <span class="bar"></span>Global Representation
+      </div>
+      <div class="section-title" style="margin-bottom: 20px;">
+        Where we are. Where we need to be.
+      </div>
+      <div class="deck" style="margin-bottom: 56px; max-width: 1500px;">
+        Female representation in orthopaedic surgery, across four key markets.
+      </div>
+
+      <div class="rep">
+        <div class="rep-bars">
+          <div class="rep-row">
+            <span class="country">Canada</span>
+            <div class="bar-track"><div class="bar-fill brass" style="width: 80%;"></div></div>
+            <span class="pct">16%</span>
+          </div>
+          <div class="rep-row">
+            <span class="country">UK</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 34.5%;"></div></div>
+            <span class="pct">6.9%</span>
+          </div>
+          <div class="rep-row">
+            <span class="country">USA</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 32.5%;"></div></div>
+            <span class="pct">6.5%</span>
+          </div>
+          <div class="rep-row">
+            <span class="country">India</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 5%;"></div></div>
+            <span class="pct">1%</span>
+          </div>
+          <div class="tick-row">
+            <span></span>
+            <span class="ticks"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="rep-commentary">
+          <div class="pull">
+            Representation doubled <em>2000 → 2020</em>.
+          </div>
+          <div class="rule"></div>
+          <div class="para">
+            <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">Gender parity:</b>
+            estimated between 2038 and 200 years away — depending entirely on whether
+            systemic reform accompanies demographic change.
+          </div>
+          <div class="para">
+            <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">23 distinct challenges</b>
+            identified in the literature: underrepresentation, mentorship gaps, bias, occupational injury,
+            radiation risk, burnout, unequal pay, pregnancy bias, and more.
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 04 — THE PHYSIOLOGY IS REAL
+  ================================================================= -->
+  <section class="slide navy" data-label="The Physiology Is Real">
+    <div class="topbar">
+      <span class="num">04 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
+      <div class="eyebrow" style="margin-bottom: 28px;">
+        <span class="bar"></span>Physiology
+      </div>
+
+      <div class="split" style="margin-top: 10px;">
+        <div class="pane">
+          <div class="pull-big">
+            The physiology is real.<br/>
+            <span class="brass">It is not a limitation.</span>
+          </div>
+          <div class="deck" style="font-size: 28px; max-width: 700px;">
+            The female athlete does not hide these differences.
+            She trains around them, periodises for them, and demands equipment that fits.
+          </div>
+        </div>
+
+        <div class="pane right">
+          <div class="phys-list">
+            <div class="phys-item">
+              <span class="tag">01</span>
+              <div class="text">
+                <b>A different ceiling</b>
+                Smaller frames, lower body mass, lower absolute power. Lower VO₂ max. Not a deficit — a different physiological ceiling.
+              </div>
+            </div>
+            <div class="phys-item">
+              <span class="tag">02</span>
+              <div class="text">
+                <b>The cycle</b>
+                Alters thermoregulation, glucose stability, injury risk and cognition across phases.
+              </div>
+            </div>
+            <div class="phys-item">
+              <span class="tag">03</span>
+              <div class="text">
+                <b>Peri- & menopause</b>
+                Disrupts sleep, cognition, cardiovascular recovery, and cortisol reactivity.
+              </div>
+            </div>
+            <div class="phys-item">
+              <span class="tag">04</span>
+              <div class="text">
+                <b>Pregnancy & re-entry</b>
+                Career interruption with no structured re-entry protocol. Fertility and radiation concerns alter caseload.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 05 — THE ATHLETE MODEL
+  ================================================================= -->
+  <section class="slide navy has-photo" data-label="The Athlete Model" style="--photo: url('images/peloton.jpg'); --photo-pos: center 40%;">
+    <div class="topbar">
+      <span class="num">05 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 40px;">
+      <div class="eyebrow" style="margin-bottom: 28px;">
+        <span class="bar"></span>The Athlete Model
+      </div>
+
+      <div class="centered">
+        <div>
+          <div class="section-title" style="font-size: 140px; line-height: 0.92; color: var(--cream);">
+            Sport solved<br/>
+            <span style="font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: -0.01em; color: var(--brass);">this problem.</span>
+          </div>
+          <div class="kicker" style="margin-top: 34px; max-width: 1400px;">
+            Female surgeons have none of this infrastructure. The gap is not talent. It is support.
+          </div>
+        </div>
+
+        <div class="pillar-grid">
+          <div class="pillar">
+            <div class="p-tag">01 — Load</div>
+            <div class="p-text">Female-specific training load protocols</div>
+          </div>
+          <div class="pillar">
+            <div class="p-tag">02 — Cycle</div>
+            <div class="p-text">Cycle-aware periodisation</div>
+          </div>
+          <div class="pillar">
+            <div class="p-tag">03 — Fuel</div>
+            <div class="p-text">Nutrition calibrated for female physiology</div>
+          </div>
+          <div class="pillar">
+            <div class="p-tag">04 — Kit</div>
+            <div class="p-text">Equipment designed for female biomechanics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 06 — REDESIGN, DON'T RESIZE
+  ================================================================= -->
+  <section class="slide" data-label="Redesign, Don't Resize">
+    <div class="topbar">
+      <span class="num">06 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 30px; padding-bottom: 40px;">
+      <div class="eyebrow" style="margin-bottom: 22px;">
+        <span class="bar"></span>Challenging the Status Quo
+      </div>
+      <div class="section-title" style="margin-bottom: 28px;">
+        Redesign, <span style="font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: -0.01em; color: var(--brass);">don't resize.</span>
+      </div>
+
+      <div class="redesign-rows">
+        <div class="redesign-row">
+          <div class="rd-num">01</div>
+          <div class="rd-cat">Instruments</div>
+          <div class="rd-body">Redesign grip spans, handle torque, and trigger resistance for hands below glove size 6.5. No prospective data yet evaluates whether current ergonomic initiatives reduce injury rates or improve career longevity.</div>
+          <div class="rd-stat">Gap: no prospective<br/>longitudinal data</div>
+        </div>
+
+        <div class="redesign-row">
+          <div class="rd-num">02</div>
+          <div class="rd-cat">Protection</div>
+          <div class="rd-body">Breast cancer risk 3.97× age-matched controls. Female-specific aprons improve coverage, but access is inconsistent. Two-piece designs must be standard. Weight must drop below 5 kg.</div>
+          <div class="rd-stat">3.97× cancer risk<br/>&lt; 5 kg target</div>
+        </div>
+
+        <div class="redesign-row">
+          <div class="rd-num">03</div>
+          <div class="rd-cat">Technology</div>
+          <div class="rd-body">Digital impaction devices. Exoskeletons. Robotic assistance. Lightweight composite shielding. Subsidies for female surgeons to access them.</div>
+          <div class="rd-stat">Tools exist —<br/>adoption does not</div>
+        </div>
+
+        <div class="redesign-row">
+          <div class="rd-num">04</div>
+          <div class="rd-cat">Infrastructure</div>
+          <div class="rd-body">Height-adjustable tables. Monitor positioning protocols. Anti-fatigue matting. Institutional ergonomic assessments. These are baselines, not luxuries.</div>
+          <div class="rd-stat">Baselines —<br/>not luxuries</div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 07 — THE EVIDENCE
+  ================================================================= -->
+  <section class="slide paper" data-label="The Evidence">
+    <div class="topbar">
+      <span class="num">07 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 30px; padding-bottom: 30px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 20px;">
+            <span class="bar"></span>Nine Key Studies
+          </div>
+          <div class="section-title">
+            The evidence base.
+          </div>
+        </div>
+        <div style="font-family: var(--mono); font-size: 24px; letter-spacing: 0.16em; color: rgba(13,31,45,0.55); text-transform: uppercase; text-align: right;">
+          Female orthopaedic surgeons<br/>
+          <span style="color: var(--brass);">2018 — 2025</span>
+        </div>
+      </div>
+
+      <div class="evidence">
+        <div class="ev-cell">
+          <div class="ev-num">01</div>
+          <div class="ev-au">Alrumaidhi Y, et al. 2025</div>
+          <div class="ev-pub">Orthopaedic Research and Reviews</div>
+          <div class="ev-find">92 studies, 23 challenges. <span class="brass">Breast cancer risk 3.97-fold.</span></div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">02</div>
+          <div class="ev-au">Rama E, et al. 2025</div>
+          <div class="ev-pub">International Journal of Orthopaedic Surgery</div>
+          <div class="ev-find"><span class="brass">Most comprehensive scoping review.</span> 92 studies reviewed.</div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">03</div>
+          <div class="ev-au">Hiemstra LA, et al. 2023</div>
+          <div class="ev-pub">Journal of Bone and Joint Surgery</div>
+          <div class="ev-find">Burnout is <span class="brass">structurally driven</span> — not personal.</div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">04</div>
+          <div class="ev-au">Sharpe R, et al. 2024</div>
+          <div class="ev-pub">Systematic Reviews</div>
+          <div class="ev-find"><span class="brass">77%</span> of female surgeons report MSK issues from instrument use.</div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">05</div>
+          <div class="ev-au">Sedani AB, et al. 2024</div>
+          <div class="ev-pub">Journal of Orthopaedics</div>
+          <div class="ev-find"><span class="brass">68%</span> report at least one occupational injury.</div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">06</div>
+          <div class="ev-au">Mete M, et al. 2022</div>
+          <div class="ev-pub">American Journal of Surgery</div>
+          <div class="ev-find">Burnout <span class="brass">46% female vs 33% male.</span></div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">07</div>
+          <div class="ev-au">Zhang C, et al. 2024</div>
+          <div class="ev-pub">Annals of Surgery</div>
+          <div class="ev-find">Equal or better patient outcomes. <span class="brass">5.4 million patients.</span></div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">08</div>
+          <div class="ev-au">Dossett LA, et al. 2022</div>
+          <div class="ev-pub">American Journal of Surgery</div>
+          <div class="ev-find"><span class="brass">72%</span> report workplace conflict. 17% would not choose the same career.</div>
+        </div>
+        <div class="ev-cell">
+          <div class="ev-num">09</div>
+          <div class="ev-au">Catanzarite T, et al. 2018</div>
+          <div class="ev-pub">Female Pelvic Medicine &amp; Reconstructive Surgery</div>
+          <div class="ev-find"><span class="brass">Foundational</span> ergonomic evidence for female proceduralists.</div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 08 — THE PERFORMANCE STACK / ACT 01 — TRAIN
+  ================================================================= -->
+  <section class="slide navy" data-label="Performance Stack · Train">
+    <div class="topbar">
+      <span class="num">08 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
+      <div class="eyebrow" style="margin-bottom: 32px;">
+        <span class="bar"></span>The Performance Stack<span style="color: var(--brass); font-family: var(--sans);">™</span> · 1 of 3
+      </div>
+
+      <div class="stack-split">
+        <div class="col-text">
+          <div class="act-title">
+            Build<br/>
+            the <span class="serif">engine.</span>
+          </div>
+          <div class="act-lede">
+            Physical capacity is not optional. Cardiovascular base, strength, fuel and hydration make the rest of the stack work.
+          </div>
+
+          <div class="act-list">
+            <div class="act-item">
+              <span class="ai-num">02</span>
+              <div>
+                <div class="ai-title">Physical Training</div>
+              </div>
+              <div class="ai-body">Aerobic base 3–5× per week. Strength 2× per week. Daily mobility and prehab.</div>
+            </div>
+            <div class="act-item">
+              <span class="ai-num">03</span>
+              <div>
+                <div class="ai-title">Hydration</div>
+              </div>
+              <div class="ai-body">Pre-op 500&nbsp;ml. Intra-op electrolyte. Prepare hydration for long lists.</div>
+            </div>
+            <div class="act-item">
+              <span class="ai-num">04</span>
+              <div>
+                <div class="ai-title">Nutrition</div>
+              </div>
+              <div class="ai-body">Traffic-light fuelling. Matched to surgical load. Frictionless OR-compatible snacks.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-photo">
+          <div class="ph" style="background-image: url('images/dumbbell.jpg'); --ph-pos: center 30%;"></div>
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><span class="dot"></span><span class="t">Act 01 — Train</span></div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 09 — THE PERFORMANCE STACK / ACT 02 — RESTORE
+  ================================================================= -->
+  <section class="slide navy" data-label="Performance Stack · Restore">
+    <div class="topbar">
+      <span class="num">09 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
+      <div class="eyebrow" style="margin-bottom: 32px;">
+        <span class="bar"></span>The Performance Stack<span style="color: var(--brass); font-family: var(--sans);">™</span> · 2 of 3
+      </div>
+
+      <div class="stack-split">
+        <div class="col-text">
+          <div class="act-title">
+            Rebuild<br/>
+            the <span class="serif">body.</span>
+          </div>
+          <div class="act-lede">
+            Recovery is where performance is made. Rhythm, rest and musculoskeletal care convert load into capacity.
+          </div>
+
+          <div class="act-list">
+            <div class="act-item">
+              <span class="ai-num">05</span>
+              <div>
+                <div class="ai-title">Recovery</div>
+              </div>
+              <div class="ai-body">Sleep as foundation. Structured microbreaks. Periodised deload. MSK tools.</div>
+            </div>
+            <div class="act-item">
+              <span class="ai-num">06</span>
+              <div>
+                <div class="ai-title">MSK &amp; Ergonomics</div>
+              </div>
+              <div class="ai-body">Footwear, flooring, compression, posture. Setup every case. Well-fitted lead.</div>
+            </div>
+            <div class="act-item">
+              <span class="ai-num">01</span>
+              <div>
+                <div class="ai-title">Calendar &amp; Work Rhythm</div>
+              </div>
+              <div class="ai-body">Schedule as training load. Flush-model microbreaks. Periodised case scheduling.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-photo">
+          <div class="ph" style="background-image: url('images/stretch.jpg'); --ph-pos: center 30%;"></div>
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><span class="dot"></span><span class="t">Act 02 — Restore</span></div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 10 — THE PERFORMANCE STACK / ACT 03 — LEAD
+  ================================================================= -->
+  <section class="slide navy" data-label="Performance Stack · Lead">
+    <div class="topbar">
+      <span class="num">10 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
+      <div class="eyebrow" style="margin-bottom: 32px;">
+        <span class="bar"></span>The Performance Stack<span style="color: var(--brass); font-family: var(--sans);">™</span> · 3 of 3
+      </div>
+
+      <div class="stack-split">
+        <div class="col-text">
+          <div class="act-title">
+            Regulate<br/>
+            the <span class="serif">mind.</span>
+          </div>
+          <div class="act-lede">
+            Cognitive load, team dynamics and environment are the upstream levers. Meditation, debriefs and infrastructure turn stress into sustainable performance.
+          </div>
+
+          <div class="act-list">
+            <div class="act-item">
+              <span class="ai-num">08</span>
+              <div>
+                <div class="ai-title">Cognitive Load &amp; Meditation</div>
+              </div>
+              <div class="ai-body">Cortisol-rhythm scheduling. Oxytocin recovery rituals. HRV and Stroop monitoring.</div>
+            </div>
+            <div class="act-item">
+              <span class="ai-num">09</span>
+              <div>
+                <div class="ai-title">Leadership &amp; Team</div>
+              </div>
+              <div class="ai-body">Pit-crew briefings. Psychological safety. Bystander training. Emotional intelligence.</div>
+            </div>
+            <div class="act-item">
+              <span class="ai-num">07</span>
+              <div>
+                <div class="ai-title">System &amp; Environment</div>
+              </div>
+              <div class="ai-body">OR recovery room. Surgeon recovery bar. Locker and car-kit systems.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-photo">
+          <div class="ph" style="background-image: url('images/team.jpeg'); --ph-pos: center 30%;"></div>
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><span class="dot"></span><span class="t">Act 03 — Lead</span></div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 11 — THREE AUDIENCES, THREE DEMANDS
+  ================================================================= -->
+  <section class="slide" data-label="Three Audiences, Three Demands">
+    <div class="topbar">
+      <span class="num">11 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 30px; padding-bottom: 30px;">
+      <div class="eyebrow" style="margin-bottom: 22px;">
+        <span class="bar"></span>Call to Action
+      </div>
+      <div class="section-title" style="margin-bottom: 30px;">
+        Three audiences. <span style="font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: -0.01em; color: var(--brass);">Three demands.</span>
+      </div>
+
+      <div class="three-col">
+        <div class="col">
+          <div class="aud-num">01</div>
+          <div class="aud-who">Medical Device<br/>Companies</div>
+          <div class="aud-ask">Redesign — do not resize.</div>
+          <ul class="demands">
+            <li>Instruments for grip spans below size 6.5</li>
+            <li>Female-engineered lead protection with thyroid and ovarian shields</li>
+            <li>Exoskeletons and robotic load-redistribution</li>
+          </ul>
+        </div>
+
+        <div class="col">
+          <div class="aud-num">02</div>
+          <div class="aud-who">Institutions<br/>&amp; Hospitals</div>
+          <div class="aud-ask">Build the infrastructure.</div>
+          <ul class="demands">
+            <li>OR recovery rooms &amp; ergonomic assessments</li>
+            <li>Gender-specific radiation protocols</li>
+            <li>Cycle-aware scheduling &amp; formal pregnancy re-entry</li>
+            <li>Structured wellness &amp; mentorship in residency</li>
+            <li>Transparent promotion criteria</li>
+          </ul>
+        </div>
+
+        <div class="col">
+          <div class="aud-num">03</div>
+          <div class="aud-who">The<br/>Profession</div>
+          <div class="aud-ask">Apply performance science.</div>
+          <ul class="demands">
+            <li>92 studies. 23 challenges. The evidence is in.</li>
+            <li>The Performance Stack™ bridges individual workaround to institutional system</li>
+            <li>The most advanced tool in the OR is still the surgeon</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 12 — THE QUESTION (closing)
+  ================================================================= -->
+  <section class="slide navy has-photo" data-label="The Question" style="--photo: url('images/theatre-wide.jpeg'); --photo-pos: center 35%;">
+    <div class="topbar">
+      <span class="num">12 / 13</span>
+    </div>
+    <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
+      <div class="eyebrow" style="margin-bottom: 40px;">
+        <span class="bar"></span>Closing
+      </div>
+
+      <div class="closing">
+        <div class="question">
+          The question is not whether<br/>
+          female surgeons can perform.<br/><br/>
+          It&rsquo;s time to build <span class="serif">a&nbsp;system</span><br/>
+          that optimises <span class="serif">for them.</span>
+        </div>
+
+        <div class="proofs">
+          <div class="proof">
+            <div class="n">5.4<span style="font-size: 0.45em; color: rgba(244,236,216,0.82); margin-left: 6px;">M</span></div>
+            <div class="lbl">Patients. Equal or better outcomes under greater structural burden.</div>
+          </div>
+          <div class="proof">
+            <div class="n">92</div>
+            <div class="lbl">Studies. The evidence is in — peer-reviewed and global.</div>
+          </div>
+          <div class="proof">
+            <div class="n">23</div>
+            <div class="lbl">Documented challenges. One profession with the obligation to act.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+  <!-- ================================================================
+       SLIDE 13 — THANK YOU
+  ================================================================= -->
+  <section class="slide navy has-photo" data-label="Thank You" style="--photo: url('images/corporate.jpg'); --photo-pos: right center;">
+    <div class="topbar">
+    </div>
+    <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
+      <div class="eyebrow" style="margin-bottom: 40px;">
+        <span class="bar"></span>Thank you
+      </div>
+
+      <div class="thanks">
+        <div class="thank-head">
+          Thank<br/>
+          <span class="serif">you.</span>
+        </div>
+
+        <div class="thank-foot">
+          <div class="cell">
+            <span class="lbl">Questions</span>
+            <span class="val serif">Open floor.</span>
+          </div>
+          <div class="cell">
+            <span class="lbl">Presenter</span>
+            <span class="val">Rachel Neylan</span>
+            <div style="font-family: var(--mono); font-size: 24px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,236,216,0.55); margin-top: 10px;">OLY · MSc · BApp.Sc</div>
+          </div>
+          <div class="cell">
+            <span class="lbl">Connect</span>
+            <span class="val">rachelneylan.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+</deck-stage>
+
+</body>
+</html>
