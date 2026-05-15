@@ -686,6 +686,52 @@
   .slide.navy .ev-cell .ev-find .brass { color: var(--brass); }
 
   /* ============================================================
+     Slide 08 — The Performance Stack™ (9 domains)
+  */
+  .stack-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stack-cell {
+    padding: 24px 26px;
+    border-left: 1px solid var(--rule);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    min-width: 0;
+  }
+  .stack-cell:nth-child(3n+1) { border-left: none; }
+  .stack-cell:nth-child(-n+3) { border-top: none; }
+  .stack-cell .s-num {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: 0.24em;
+    color: var(--brass);
+  }
+  .stack-cell .s-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .stack-cell .s-body {
+    font-family: var(--sans);
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 300;
+    color: rgba(244,236,216,0.78);
+  }
+
+  /* ============================================================
      Slide 08-10 — Performance Stack (themed, single-column + photo)
   */
   .stack-split {
@@ -1092,6 +1138,7 @@
   ================================================================= -->
   <section class="slide navy" data-label="Four Root Causes">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">02 / 13</span>
     </div>
     <div class="frame" style="padding-top: 30px; padding-bottom: 40px;">
@@ -1147,17 +1194,15 @@
   ================================================================= -->
   <section class="slide" data-label="The Representation Picture">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">03 / 13</span>
     </div>
     <div class="frame" style="padding-top: 40px;">
       <div class="eyebrow" style="margin-bottom: 28px;">
         <span class="bar"></span>Global Representation
       </div>
-      <div class="section-title" style="margin-bottom: 20px;">
-        Where we are. Where we need to be.
-      </div>
-      <div class="deck" style="margin-bottom: 56px; max-width: 1500px;">
-        Female representation in orthopaedic surgery, across four key markets.
+      <div class="section-title" style="margin-bottom: 56px;">
+        Where we are. Where we are heading.
       </div>
 
       <div class="rep">
@@ -1190,17 +1235,13 @@
         </div>
 
         <div class="rep-commentary">
-          <div class="pull">
-            Representation doubled <em>2000 → 2020</em>.
-          </div>
-          <div class="rule"></div>
           <div class="para">
             <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">Gender parity:</b>
-            estimated between 2038 and 200 years away — depending entirely on whether
+            representation doubled <em style="font-family: var(--serif); font-style: italic;">2000 → 2020</em>. Parity depends whether
             systemic reform accompanies demographic change.
           </div>
           <div class="para">
-            <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">23 distinct challenges</b>
+            <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">23 distinct challenges;</b>
             identified in the literature: underrepresentation, mentorship gaps, bias, occupational injury,
             radiation risk, burnout, unequal pay, pregnancy bias, and more.
           </div>
@@ -1215,6 +1256,7 @@
   ================================================================= -->
   <section class="slide navy" data-label="The Physiology Is Real">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">04 / 13</span>
     </div>
     <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
@@ -1276,6 +1318,7 @@
   ================================================================= -->
   <section class="slide navy has-photo" data-label="The Athlete Model" style="--photo: url('images/peloton.jpg'); --photo-pos: center 40%;">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">05 / 13</span>
     </div>
     <div class="frame" style="padding-top: 40px;">
@@ -1322,6 +1365,7 @@
   ================================================================= -->
   <section class="slide" data-label="Redesign, Don't Resize">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">06 / 13</span>
     </div>
     <div class="frame" style="padding-top: 30px; padding-bottom: 40px;">
@@ -1370,6 +1414,7 @@
   ================================================================= -->
   <section class="slide paper" data-label="The Evidence">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">07 / 13</span>
     </div>
     <div class="frame" style="padding-top: 30px; padding-bottom: 30px;">
@@ -1453,6 +1498,7 @@
   ================================================================= -->
   <section class="slide navy" data-label="Performance Stack · Train">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">08 / 13</span>
     </div>
     <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
@@ -1510,6 +1556,7 @@
   ================================================================= -->
   <section class="slide navy" data-label="Performance Stack · Restore">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">09 / 13</span>
     </div>
     <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
@@ -1567,6 +1614,7 @@
   ================================================================= -->
   <section class="slide navy" data-label="Performance Stack · Lead">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">10 / 13</span>
     </div>
     <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
@@ -1620,10 +1668,11 @@
 
 
   <!-- ================================================================
-       SLIDE 11 — THREE AUDIENCES, THREE DEMANDS
+       SLIDE 09 — THREE AUDIENCES, THREE DEMANDS
   ================================================================= -->
   <section class="slide" data-label="Three Audiences, Three Demands">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">11 / 13</span>
     </div>
     <div class="frame" style="padding-top: 30px; padding-bottom: 30px;">
@@ -1675,10 +1724,11 @@
 
 
   <!-- ================================================================
-       SLIDE 12 — THE QUESTION (closing)
+       SLIDE 10 — THE QUESTION (closing)
   ================================================================= -->
   <section class="slide navy has-photo" data-label="The Question" style="--photo: url('images/theatre-wide.jpeg'); --photo-pos: center 35%;">
     <div class="topbar">
+      <!-- label removed -->
       <span class="num">12 / 13</span>
     </div>
     <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
@@ -1714,10 +1764,11 @@
 
 
   <!-- ================================================================
-       SLIDE 13 — THANK YOU
+       SLIDE 11 — THANK YOU
   ================================================================= -->
   <section class="slide navy has-photo" data-label="Thank You" style="--photo: url('images/corporate.jpg'); --photo-pos: right center;">
     <div class="topbar">
+      <!-- label removed -->
     </div>
     <div class="frame" style="padding-top: 40px; padding-bottom: 70px;">
       <div class="eyebrow" style="margin-bottom: 40px;">
