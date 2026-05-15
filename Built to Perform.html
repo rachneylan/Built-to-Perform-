@@ -193,6 +193,12 @@
     pointer-events: none;
     z-index: 0;
   }
+  /* photo anchored to LEFT half of slide */
+  .slide.has-photo.photo-left::after {
+    background-image:
+      linear-gradient(90deg, rgba(13,31,45,0.45) 0%, rgba(13,31,45,0.62) 35%, rgba(13,31,45,0.92) 55%, var(--navy) 70%, var(--navy) 100%),
+      var(--photo);
+  }
   .title-slide::before {
     /* subtle editorial grid */
     content: "";
@@ -337,8 +343,8 @@
   }
   .cell .cell-body {
     font-family: var(--sans);
-    min-height: calc(24px * 1.4 * 3);
-    font-size: 24px;
+    min-height: calc(28px * 1.4 * 4);
+    font-size: 28px;
     line-height: 1.4;
     font-weight: 300;
     color: rgba(13,31,45,0.78);
@@ -370,37 +376,99 @@
   }
   .slide.navy .cell .stat-label { color: rgba(244,236,216,0.7); }
 
+  /* slide 2 top row — title left + photo card right */
+  .causes-top {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+  .causes-top .title-block {
+    min-width: 0;
+  }
+  .cause-photo {
+    margin: 0;
+  }
+  .cause-photo .ph {
+    width: 100%;
+    height: 460px;
+    background-size: cover;
+    background-position: center 35%;
+    border: 1px solid var(--rule);
+    filter: saturate(0.55) contrast(1.05);
+  }
+
+  /* slide 3 paper background photo variant */
+  .slide.paper-photo { position: relative; overflow: hidden; }
+  .slide.paper-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(250,245,230,0.86), rgba(250,245,230,0.86)),
+      var(--photo);
+    background-size: cover, cover;
+    background-position: center, var(--photo-pos, center);
+    filter: saturate(0.35) contrast(0.95);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .slide.paper-photo .topbar { position: relative; z-index: 1; }
+
+  /* slide 3 — photo left, text + graph stacked on the right */
+  .rep-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 80px;
+    flex: 1;
+    min-height: 0;
+  }
+  .rep-photo {
+    background-size: cover;
+    background-position: center 25%;
+    border: 1px solid var(--rule-dark);
+    align-self: stretch;
+    filter: saturate(0.9);
+  }
+  .rep-right {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    min-width: 0;
+  }
+
   /* ============================================================
      Slide 03 — Representation picture
   */
   .rep {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 0.85fr 1fr;
     gap: 80px;
     flex: 1;
   }
   .rep-bars {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
     align-self: center;
   }
   .rep-row {
     display: grid;
-    grid-template-columns: 120px 1fr 80px;
-    gap: 24px;
+    grid-template-columns: 110px 1fr 80px;
+    gap: 22px;
     align-items: center;
   }
   .rep-row .country {
     font-family: var(--display);
     font-weight: 500;
-    font-size: 28px;
+    font-size: 26px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink);
   }
   .rep-row .bar-track {
-    height: 30px;
+    height: 22px;
     background: rgba(13,31,45,0.08);
     position: relative;
   }
@@ -413,21 +481,21 @@
   .rep-row .pct {
     font-family: var(--display);
     font-weight: 500;
-    font-size: 34px;
+    font-size: 30px;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }
   .rep-bars .tick-row {
     display: grid;
-    grid-template-columns: 120px 1fr 80px;
-    gap: 24px;
+    grid-template-columns: 110px 1fr 80px;
+    gap: 22px;
     font-family: var(--mono);
-    font-size: 24px;
+    font-size: 22px;
     color: rgba(13,31,45,0.5);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    margin-top: 10px;
+    margin-top: 8px;
   }
   .rep-bars .tick-row .ticks {
     display: flex;
@@ -444,17 +512,17 @@
   .rep-commentary .pull {
     font-family: var(--serif);
     font-style: italic;
-    font-size: 44px;
+    font-size: 48px;
     line-height: 1.14;
     color: var(--ink);
   }
   .rep-commentary .pull em { color: var(--brass); font-style: italic; }
   .rep-commentary .para {
     font-family: var(--sans);
-    font-size: 24px;
+    font-size: 28px;
     line-height: 1.45;
     font-weight: 300;
-    color: rgba(13,31,45,0.78);
+    color: rgba(13,31,45,0.82);
   }
   .rep-commentary .stat-inline {
     font-family: var(--display);
@@ -579,7 +647,7 @@
   .slide.navy .pillar .p-text { color: var(--cream); }
 
   /* ============================================================
-     Slide 06 — Redesign, don't resize (table-like rows)
+     Slide 06 — Redesign to optimise (table-like rows)
   */
   .redesign-rows {
     flex: 1;
@@ -613,7 +681,7 @@
   }
   .redesign-row .rd-body {
     font-family: var(--sans);
-    font-size: 24px;
+    font-size: 28px;
     line-height: 1.4;
     font-weight: 300;
     color: rgba(13,31,45,0.8);
@@ -635,17 +703,16 @@
      Slide 07 — Evidence (citation list)
   */
   .evidence {
-    flex: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
   }
   .ev-cell {
-    padding: 26px 30px 26px 30px;
+    padding: 22px 30px 22px 30px;
     border-left: 1px solid var(--rule-dark);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   .slide.navy .ev-cell { border-left-color: var(--rule); }
   .ev-cell:nth-child(3n+1) { border-left: none; }
@@ -675,11 +742,11 @@
   .slide.navy .ev-cell .ev-pub { color: rgba(244,236,216,0.7); }
   .ev-cell .ev-find {
     font-family: var(--sans);
-    font-size: 24px;
+    font-size: 28px;
     line-height: 1.4;
     font-weight: 400;
     color: var(--ink);
-    margin-top: auto;
+    margin-top: 4px;
   }
   .slide.navy .ev-cell .ev-find { color: var(--cream); }
   .ev-cell .ev-find .brass { color: var(--brass-2); font-weight: 500; }
@@ -725,7 +792,7 @@
   }
   .stack-cell .s-body {
     font-family: var(--sans);
-    font-size: 24px;
+    font-size: 28px;
     line-height: 1.35;
     font-weight: 300;
     color: rgba(244,236,216,0.78);
@@ -827,7 +894,7 @@
   }
   .stack-split .act-item .ai-body {
     font-family: var(--sans);
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 300;
     line-height: 1.45;
     color: rgba(244,236,216,0.74);
@@ -870,6 +937,55 @@
   }
   .stack-split .col-photo .ph-cap .dot { width: 6px; height: 6px; background: var(--brass); border-radius: 50%; flex: 0 0 auto; }
   .stack-split .col-photo .ph-cap .t { color: rgba(244,236,216,0.85); letter-spacing: 0.2em; }
+
+  /* shared stat-callout used to anchor a single line item with a hard data point + citation */
+  .stat-callout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 20px;
+    align-items: baseline;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .slide.navy .stat-callout { border-top-color: var(--rule); }
+  .stat-callout .num {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 50px;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--brass);
+    white-space: nowrap;
+  }
+  .stat-callout .num.phrase {
+    font-size: 24px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: normal;
+    max-width: 200px;
+  }
+  .stat-callout .body {
+    font-family: var(--sans);
+    font-size: 28px;
+    line-height: 1.4;
+    color: rgba(13,31,45,0.78);
+    font-weight: 400;
+  }
+  .slide.navy .stat-callout .body { color: rgba(244,236,216,0.78); }
+  .stat-callout .cite {
+    display: block;
+    font-family: var(--mono);
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(13,31,45,0.5);
+    margin-top: 8px;
+  }
+  .slide.navy .stat-callout .cite { color: rgba(244,236,216,0.5); }
+  /* slide 8 — stat-callout inside an act-item sits in column 2 */
+  .stack-split .act-item .stat-callout { grid-column: 2; border-top-color: var(--rule); }
 
   /* ============================================================
      Slide 09 — Three audiences, three demands
@@ -923,7 +1039,7 @@
   }
   .three-col .col .demands li {
     font-family: var(--sans);
-    font-size: 24px;
+    font-size: 28px;
     line-height: 1.4;
     font-weight: 300;
     color: rgba(13,31,45,0.82);
@@ -960,6 +1076,96 @@
   }
 
   /* ============================================================
+     Slide 11 — audiences split (text left, photo right)
+  */
+  .audiences-split {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .audience-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+  .audience-row {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    column-gap: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .audience-row .aud-n {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 56px;
+    color: var(--brass);
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+  .audience-row .aud-text { min-width: 0; }
+  .audience-row .aud-who2 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .audience-row .aud-ask2 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.15;
+    color: var(--brass);
+    margin-bottom: 10px;
+  }
+  .audience-row .aud-body {
+    font-family: var(--sans);
+    font-size: 28px;
+    line-height: 1.45;
+    color: rgba(13,31,45,0.78);
+    max-width: 640px;
+  }
+  .audience-row .demands {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .audience-row .demands li {
+    font-family: var(--sans);
+    font-size: 28px;
+    line-height: 1.4;
+    color: rgba(13,31,45,0.78);
+    padding-left: 18px;
+    position: relative;
+  }
+  .audience-row .demands li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px;
+    width: 9px; height: 1px;
+    background: var(--brass);
+  }
+  .audience-photo {
+    background-size: cover;
+    background-position: center 25%;
+    border: 1px solid var(--rule-dark);
+    align-self: stretch;
+    min-height: 720px;
+    filter: saturate(0.9);
+  }
+
+  /* ============================================================
      Slide 10 — Closing
   */
   .closing {
@@ -973,10 +1179,12 @@
     font-family: var(--display);
     font-weight: 500;
     font-size: 92px;
-    line-height: 1.1;
+    line-height: 1.12;
     letter-spacing: -0.005em;
     text-transform: uppercase;
-    max-width: 1700px;
+    text-align: center;
+    max-width: 1720px;
+    margin: 80px auto 0 auto;
   }
   .closing .question .subh {
     display: block;
@@ -1002,6 +1210,16 @@
     text-transform: none;
     letter-spacing: -0.01em;
     color: var(--brass);
+  }
+  .closing .question .q-mark {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--brass);
+    opacity: 0.55;
+    font-size: 0.85em;
+    line-height: 0;
+    vertical-align: -0.05em;
+    margin: 0 0.04em;
   }
   .closing .proofs {
     display: grid;
@@ -1121,10 +1339,10 @@
       <div class="title-foot">
         <div class="presenter">
           <span class="name">Rachel Neylan</span>
-          <span class="creds">OLY · MSc · BApp.Sc · Human Performance Consultant</span>
+          <span class="creds">OLY · MSc · BApp.Sc · Performance Consultant</span>
         </div>
         <div class="session-meta">
-          <div><span class="brass">S+N OFA</span> · Keynote 2026</div>
+          <div><span class="brass">S+N OFA</span> · Keynote · 15th May 2026</div>
           <div>rachelneylan.com</div>
         </div>
       </div>
@@ -1142,47 +1360,47 @@
       <span class="num">02 / 13</span>
     </div>
     <div class="frame" style="padding-top: 30px; padding-bottom: 40px;">
-      <div class="eyebrow" style="margin-bottom: 22px;">
+      <div class="eyebrow" style="margin-bottom: 28px;">
         <span class="bar"></span>The Context
       </div>
-      <div class="section-title" style="margin-bottom: 16px;">
-        Four root causes.
-      </div>
-      <div class="deck" style="margin-bottom: 36px; max-width: 1500px;">
-        Four compounding systems produce the load that female orthopaedic surgeons absorb.
+
+      <div class="causes-top">
+        <div class="title-block">
+          <div class="section-title" style="margin-bottom: 20px;">
+            Four root causes.
+          </div>
+          <div class="deck" style="max-width: 980px;">
+            Four compounding elements, each built around an industry default, produce the load female orthopaedic surgeons absorb every day.
+          </div>
+        </div>
+        <figure class="cause-photo">
+          <div class="ph" style="background-image: url('images/surgeon-focused.jpeg');"></div>
+        </figure>
       </div>
 
       <div class="fourcol">
         <div class="cell">
-          <div class="idx">01 — Load</div>
+          <div class="idx">01 &mdash; Body</div>
           <div class="cell-title">Load</div>
           <div class="cell-body">Lead vests up to <b>17 lbs</b>. Sustained cervical and lumbar flexion over tables designed for taller bodies.</div>
-          <div class="stat">3.97×</div>
-          <div class="stat-label">Breast cancer risk in female orthopaedic surgeons vs controls.</div>
         </div>
 
         <div class="cell">
-          <div class="idx">02 — Instruments</div>
+          <div class="idx">02 &mdash; Tools</div>
           <div class="cell-title">Instruments</div>
-          <div class="cell-body">Designed around male grip span and hand size. Women modify technique to compensate.</div>
-          <div class="stat">77%</div>
-          <div class="stat-label">Female surgeons reporting MSK injury from instrument use.</div>
+          <div class="cell-body">Designed around male grip span and hand size. Women modify technique to compensate &mdash; and pay for it.</div>
         </div>
 
         <div class="cell">
-          <div class="idx">03 — Environment</div>
+          <div class="idx">03 &mdash; Space</div>
           <div class="cell-title">Environment</div>
-          <div class="cell-body">OR tables, monitor heights, and workflows built to a male default.</div>
-          <div class="stat">19.2%</div>
-          <div class="stat-label">Female share of US orthopaedic residents, 2023.</div>
+          <div class="cell-body">OR tables, monitor heights, and workflows built for the other 80%. The room itself is a barrier.</div>
         </div>
 
         <div class="cell">
-          <div class="idx">04 — Burnout</div>
-          <div class="cell-title">Burnout</div>
-          <div class="cell-body">Mentorship gaps, longer hours, isolation. Few residencies offer structured wellness programs.</div>
-          <div class="stat">23 / 19 / 11</div>
-          <div class="stat-label">% burnout · anxiety · depression. 373 female surgeons surveyed.</div>
+          <div class="idx">04 &mdash; System</div>
+          <div class="cell-title">Culture</div>
+          <div class="cell-body">Mentorship gaps, longer hours, isolation. Few structured wellness programs.</div>
         </div>
       </div>
     </div>
@@ -1197,53 +1415,57 @@
       <!-- label removed -->
       <span class="num">03 / 13</span>
     </div>
-    <div class="frame" style="padding-top: 40px;">
-      <div class="eyebrow" style="margin-bottom: 28px;">
+    <div class="frame" style="padding-top: 40px; padding-bottom: 60px;">
+      <div class="eyebrow" style="margin-bottom: 26px;">
         <span class="bar"></span>Global Representation
       </div>
-      <div class="section-title" style="margin-bottom: 56px;">
+      <div class="section-title" style="margin-bottom: 96px;">
         Where we are. Where we are heading.
       </div>
 
-      <div class="rep">
-        <div class="rep-bars">
-          <div class="rep-row">
-            <span class="country">Canada</span>
-            <div class="bar-track"><div class="bar-fill brass" style="width: 80%;"></div></div>
-            <span class="pct">16%</span>
-          </div>
-          <div class="rep-row">
-            <span class="country">UK</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 34.5%;"></div></div>
-            <span class="pct">6.9%</span>
-          </div>
-          <div class="rep-row">
-            <span class="country">USA</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 32.5%;"></div></div>
-            <span class="pct">6.5%</span>
-          </div>
-          <div class="rep-row">
-            <span class="country">India</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 5%;"></div></div>
-            <span class="pct">1%</span>
-          </div>
-          <div class="tick-row">
-            <span></span>
-            <span class="ticks"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></span>
-            <span></span>
-          </div>
-        </div>
+      <div class="rep-layout">
+        <div class="rep-photo" style="background-image: url('images/surgeon-ok-portrait.jpeg');"></div>
 
-        <div class="rep-commentary">
-          <div class="para">
-            <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">Gender parity:</b>
-            representation doubled <em style="font-family: var(--serif); font-style: italic;">2000 → 2020</em>. Parity depends whether
-            systemic reform accompanies demographic change.
+        <div class="rep-right">
+          <div class="rep-commentary" style="border-left: none; padding-left: 0; gap: 24px;">
+            <div class="para">
+              <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">Gender parity:</b>
+              representation doubled <em style="font-family: var(--serif); font-style: italic;">2000 &rarr; 2020</em>. Parity depends whether
+              systemic reform accompanies demographic change.
+            </div>
+            <div class="para">
+              <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">23 distinct challenges;</b>
+              identified in the literature: underrepresentation, mentorship gaps, bias, occupational injury,
+              radiation risk, burnout, unequal pay, pregnancy bias, and more.
+            </div>
           </div>
-          <div class="para">
-            <b style="font-family: var(--display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;">23 distinct challenges;</b>
-            identified in the literature: underrepresentation, mentorship gaps, bias, occupational injury,
-            radiation risk, burnout, unequal pay, pregnancy bias, and more.
+
+          <div class="rep-bars" style="margin-top: auto;">
+            <div class="rep-row">
+              <span class="country">Canada</span>
+              <div class="bar-track"><div class="bar-fill brass" style="width: 80%;"></div></div>
+              <span class="pct">16%</span>
+            </div>
+            <div class="rep-row">
+              <span class="country">UK</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 34.5%;"></div></div>
+              <span class="pct">6.9%</span>
+            </div>
+            <div class="rep-row">
+              <span class="country">USA</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 32.5%;"></div></div>
+              <span class="pct">6.5%</span>
+            </div>
+            <div class="rep-row">
+              <span class="country">India</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 5%;"></div></div>
+              <span class="pct">1%</span>
+            </div>
+            <div class="tick-row">
+              <span></span>
+              <span class="ticks"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></span>
+              <span></span>
+            </div>
           </div>
         </div>
       </div>
@@ -1254,7 +1476,7 @@
   <!-- ================================================================
        SLIDE 04 — THE PHYSIOLOGY IS REAL
   ================================================================= -->
-  <section class="slide navy" data-label="The Physiology Is Real">
+  <section class="slide navy has-photo photo-left" data-label="The Physiology Is Real" style="--photo: url('images/stretch.jpg'); --photo-pos: left center;">
     <div class="topbar">
       <!-- label removed -->
       <span class="num">04 / 13</span>
@@ -1282,7 +1504,7 @@
               <span class="tag">01</span>
               <div class="text">
                 <b>A different ceiling</b>
-                Smaller frames, lower body mass, lower absolute power. Lower VO₂ max. Not a deficit — a different physiological ceiling.
+                Smaller frames, lower body mass, absolute power. VO₂ max. Not a deficit, a different physiological ceiling.
               </div>
             </div>
             <div class="phys-item">
@@ -1363,7 +1585,7 @@
   <!-- ================================================================
        SLIDE 06 — REDESIGN, DON'T RESIZE
   ================================================================= -->
-  <section class="slide" data-label="Redesign, Don't Resize">
+  <section class="slide" data-label="Redesign to Optimise">
     <div class="topbar">
       <!-- label removed -->
       <span class="num">06 / 13</span>
@@ -1373,7 +1595,7 @@
         <span class="bar"></span>Challenging the Status Quo
       </div>
       <div class="section-title" style="margin-bottom: 28px;">
-        Redesign, <span style="font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: -0.01em; color: var(--brass);">don't resize.</span>
+        Redesign <span style="font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: -0.01em; color: var(--brass);">to optimise.</span>
       </div>
 
       <div class="redesign-rows">
@@ -1387,21 +1609,21 @@
         <div class="redesign-row">
           <div class="rd-num">02</div>
           <div class="rd-cat">Protection</div>
-          <div class="rd-body">Breast cancer risk 3.97× age-matched controls. Female-specific aprons improve coverage, but access is inconsistent. Two-piece designs must be standard. Weight must drop below 5 kg.</div>
+          <div class="rd-body">Breast cancer risk 3.97× age-matched controls. Female-specific aprons must be standard, two-piece, and under 5&nbsp;kg &mdash; plus a <b>BAT vest</b> (breast, axilla, thyroid cover) for full radiation shielding <span style="font-family: var(--mono); font-size: 18px; letter-spacing: 0.04em; color: rgba(13,31,45,0.55);">(Westcott et al, 2025)</span>.</div>
           <div class="rd-stat">3.97× cancer risk<br/>&lt; 5 kg target</div>
         </div>
 
         <div class="redesign-row">
           <div class="rd-num">03</div>
           <div class="rd-cat">Technology</div>
-          <div class="rd-body">Digital impaction devices. Exoskeletons. Robotic assistance. Lightweight composite shielding. Subsidies for female surgeons to access them.</div>
+          <div class="rd-body">Cooling vests. Compression garments. AI scribes. Footwear engineered for long stands (Oofos). Helmet design and weight reductions. Subsidies for female surgeons to access them.</div>
           <div class="rd-stat">Tools exist —<br/>adoption does not</div>
         </div>
 
         <div class="redesign-row">
           <div class="rd-num">04</div>
           <div class="rd-cat">Infrastructure</div>
-          <div class="rd-body">Height-adjustable tables. Monitor positioning protocols. Anti-fatigue matting. Institutional ergonomic assessments. These are baselines, not luxuries.</div>
+          <div class="rd-body">Height-adjustable tables. Monitor positioning protocols. Anti-fatigue matting. Recovery rooms. Nutrition bars. Institutional ergonomic assessments. These are baselines, not luxuries.</div>
           <div class="rd-stat">Baselines —<br/>not luxuries</div>
         </div>
       </div>
@@ -1448,21 +1670,21 @@
         </div>
         <div class="ev-cell">
           <div class="ev-num">03</div>
-          <div class="ev-au">Hiemstra LA, et al. 2023</div>
-          <div class="ev-pub">Journal of Bone and Joint Surgery</div>
-          <div class="ev-find">Burnout is <span class="brass">structurally driven</span> — not personal.</div>
+          <div class="ev-au">Yvinou &amp; Alain, 2025</div>
+          <div class="ev-pub">Journal of Orthopaedic Surgery and Research</div>
+          <div class="ev-find"><span class="brass">Strategic 5-layer framework.</span> Recruitment to clinical practice.</div>
         </div>
         <div class="ev-cell">
           <div class="ev-num">04</div>
-          <div class="ev-au">Sharpe R, et al. 2024</div>
-          <div class="ev-pub">Systematic Reviews</div>
-          <div class="ev-find"><span class="brass">77%</span> of female surgeons report MSK issues from instrument use.</div>
+          <div class="ev-au">Hiemstra LA, 2023 &middot; Sedani AB, 2024</div>
+          <div class="ev-pub">J Bone Joint Surg &middot; J Orthopaedics</div>
+          <div class="ev-find">Burnout is <span class="brass">structurally driven.</span> <span class="brass">68%</span> report ≥1 occupational injury.</div>
         </div>
         <div class="ev-cell">
           <div class="ev-num">05</div>
-          <div class="ev-au">Sedani AB, et al. 2024</div>
-          <div class="ev-pub">Journal of Orthopaedics</div>
-          <div class="ev-find"><span class="brass">68%</span> report at least one occupational injury.</div>
+          <div class="ev-au">Sharpe R, et al. 2024</div>
+          <div class="ev-pub">Systematic Reviews</div>
+          <div class="ev-find"><span class="brass">77%</span> report MSK injury from instrument use.</div>
         </div>
         <div class="ev-cell">
           <div class="ev-num">06</div>
@@ -1480,7 +1702,7 @@
           <div class="ev-num">08</div>
           <div class="ev-au">Dossett LA, et al. 2022</div>
           <div class="ev-pub">American Journal of Surgery</div>
-          <div class="ev-find"><span class="brass">72%</span> report workplace conflict. 17% would not choose the same career.</div>
+          <div class="ev-find"><span class="brass">72%</span> report workplace conflict. 17% would not choose again.</div>
         </div>
         <div class="ev-cell">
           <div class="ev-num">09</div>
@@ -1529,7 +1751,7 @@
               <div>
                 <div class="ai-title">Hydration</div>
               </div>
-              <div class="ai-body">Pre-op 500&nbsp;ml. Intra-op electrolyte. Prepare hydration for long lists.</div>
+              <div class="ai-body">Pre-op / Intra-op electrolyte. Prepare hydration for long lists.<br/><span style="opacity: 0.75;">88% report dehydration affects performance; 79% dehydrated within 6h. <span style="opacity: 0.6;">(Hwang 2021)</span></span></div>
             </div>
             <div class="act-item">
               <span class="ai-num">04</span>
@@ -1600,7 +1822,7 @@
         </div>
 
         <div class="col-photo">
-          <div class="ph" style="background-image: url('images/stretch.jpg'); --ph-pos: center 30%;"></div>
+          <div class="ph" style="background-image: url('images/restore-headphones.jpg'); --ph-pos: center 30%;"></div>
           <div class="ph-overlay"></div>
           <div class="ph-cap"><span class="dot"></span><span class="t">Act 02 — Restore</span></div>
         </div>
@@ -1675,49 +1897,53 @@
       <!-- label removed -->
       <span class="num">11 / 13</span>
     </div>
-    <div class="frame" style="padding-top: 30px; padding-bottom: 30px;">
+    <div class="frame" style="padding-top: 50px; padding-bottom: 50px;">
       <div class="eyebrow" style="margin-bottom: 22px;">
         <span class="bar"></span>Call to Action
       </div>
-      <div class="section-title" style="margin-bottom: 30px;">
+      <div class="section-title" style="margin-bottom: 80px;">
         Three audiences. <span style="font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: -0.01em; color: var(--brass);">Three demands.</span>
       </div>
 
-      <div class="three-col">
-        <div class="col">
-          <div class="aud-num">01</div>
-          <div class="aud-who">Medical Device<br/>Companies</div>
-          <div class="aud-ask">Redesign — do not resize.</div>
-          <ul class="demands">
-            <li>Instruments for grip spans below size 6.5</li>
-            <li>Female-engineered lead protection with thyroid and ovarian shields</li>
-            <li>Exoskeletons and robotic load-redistribution</li>
-          </ul>
+      <div class="audiences-split">
+        <div class="audience-stack">
+          <div class="audience-row">
+            <div class="aud-n">01</div>
+            <div class="aud-text">
+              <div class="aud-who2">The Profession</div>
+              <ul class="demands">
+                <li>92 studies. 23 challenges. The evidence is in.</li>
+                <li>The Performance Stack&trade; bridges individual workaround to institutional system</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="audience-row">
+            <div class="aud-n">02</div>
+            <div class="aud-text">
+              <div class="aud-who2">Medical Device Companies</div>
+              <ul class="demands">
+                <li>Instruments for grip spans below size 6.5</li>
+                <li>Female-engineered lead, thyroid and ovarian protection</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="audience-row">
+            <div class="aud-n">03</div>
+            <div class="aud-text">
+              <div class="aud-who2">Institutions &amp; Hospitals</div>
+              <ul class="demands">
+                <li>OR recovery rooms and ergonomic assessments</li>
+                <li>Cycle-aware scheduling and formal pregnancy re-entry</li>
+                <li>Structured wellness and mentorship in residency</li>
+                <li style="list-style: none; margin-left: -1.2em; font-family: var(--serif); font-style: italic; font-size: 26px; color: rgba(13,31,45,0.62); margin-top: 6px;">[ 3% lower 90-day morbidity in hospitals with &gt;35% female surgical-anaesthesia teams; 709,899 operations, 88 hospitals. Hallet et al. 2024. ]</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
-        <div class="col">
-          <div class="aud-num">02</div>
-          <div class="aud-who">Institutions<br/>&amp; Hospitals</div>
-          <div class="aud-ask">Build the infrastructure.</div>
-          <ul class="demands">
-            <li>OR recovery rooms &amp; ergonomic assessments</li>
-            <li>Gender-specific radiation protocols</li>
-            <li>Cycle-aware scheduling &amp; formal pregnancy re-entry</li>
-            <li>Structured wellness &amp; mentorship in residency</li>
-            <li>Transparent promotion criteria</li>
-          </ul>
-        </div>
-
-        <div class="col">
-          <div class="aud-num">03</div>
-          <div class="aud-who">The<br/>Profession</div>
-          <div class="aud-ask">Apply performance science.</div>
-          <ul class="demands">
-            <li>92 studies. 23 challenges. The evidence is in.</li>
-            <li>The Performance Stack™ bridges individual workaround to institutional system</li>
-            <li>The most advanced tool in the OR is still the surgeon</li>
-          </ul>
-        </div>
+        <div class="audience-photo" style="background-image: url('images/surgeon-smile.jpg');"></div>
       </div>
     </div>
     </section>
@@ -1737,11 +1963,11 @@
       </div>
 
       <div class="closing">
-        <div class="question">
-          The question is not whether<br/>
-          female surgeons can perform.<br/><br/>
-          It&rsquo;s time to build <span class="serif">a&nbsp;system</span><br/>
-          that optimises <span class="serif">for them.</span>
+        <div class="question" style="margin-top: 160px;">
+          <span class="q-mark">&ldquo;</span>
+          No elite athlete performs without a system.<br/>
+          <span class="serif">No surgeon should either.</span>
+          <span class="q-mark">&rdquo;</span>
         </div>
 
         <div class="proofs">
